@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Propuesta – Subride</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #1a1a24;
+      --text: #e8e6e0;
+      --text-muted: #8a8680;
+      --border: rgba(201,168,76,0.2);
+      --success: #4caf82;
+      --error: #c96060;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%);
+      position: relative;
+    }
+
+    .logo-hero-img {
+      width: auto;
+      max-width: 300px;
+      height: auto;
+      object-fit: contain;
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+    @media (max-width: 480px) { .logo-hero-img { max-width: 220px; } }
+
+    .hero-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      max-width: 700px;
+    }
+    .hero h1 span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint svg { width: 18px; opacity: 0.5; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .step {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .step.visible { opacity: 1; transform: translateY(0); }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .step h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p { margin-bottom: 1rem; color: var(--text); }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight {
+      background: var(--bg3);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 1.75rem 2rem;
+      margin: 1.5rem 0;
+    }
+    .highlight p:last-child { margin-bottom: 0; }
+
+    /* ── TABLA PRECIOS ── */
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.75rem 0;
+      background: var(--bg2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .price-table th {
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 1rem 1.25rem;
+      text-align: left;
+    }
+    .price-table td {
+      padding: 1.1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .price-table tr:hover td { background: rgba(201,168,76,0.04); }
+    .price-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    /* ── ROI GRID ── */
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1.75rem 0;
+    }
+    @media (max-width: 540px) { .roi-grid { grid-template-columns: 1fr; } }
+    .roi-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+    }
+    .roi-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .roi-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── ARROWS LIST ── */
+    .arrow-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+    .arrow-list li {
+      padding: 0.55rem 0;
+      padding-left: 1.6rem;
+      position: relative;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      font-size: 1rem;
+    }
+    .arrow-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── SOLUTION CARD ── */
+    .solution-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 2rem 1.75rem;
+      margin: 1.5rem 0;
+    }
+    .solution-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+    }
+    .solution-card .desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+    .benefit-list {
+      list-style: none;
+    }
+    .benefit-list li {
+      padding: 0.45rem 0;
+      padding-left: 1.75rem;
+      position: relative;
+      font-size: 0.97rem;
+    }
+    .benefit-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── TWO COLS ── */
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 560px) { .two-cols { grid-template-columns: 1fr; } }
+    .col-yes, .col-no {
+      background: var(--bg3);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .col-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .col-yes .col-title { color: var(--success); }
+    .col-no .col-title { color: var(--error); }
+    .check-list { list-style: none; }
+    .check-list li {
+      padding: 0.4rem 0;
+      padding-left: 1.6rem;
+      position: relative;
+      font-size: 0.93rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .check-list li::before {
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+    .col-yes .check-list li::before { content: '✓'; color: var(--success); }
+    .col-no .check-list li::before { content: '×'; color: var(--error); }
+
+    /* ── FAQ ── */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.4rem 0;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .faq-a { color: var(--text-muted); font-size: 0.96rem; margin: 0; }
+
+    /* ── NEXT STEPS ── */
+    .steps-list { list-style: none; margin: 1.5rem 0; }
+    .steps-list li {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── FIRMA ── */
+    .firma-box {
+      background: var(--bg3);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 1.75rem 2rem;
+      margin-top: 2rem;
+    }
+    .firma-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .firma-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .firma-compromiso {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="./logo-subride.png" class="logo-hero-img" alt="Subride Logo" />
+  <div class="hero-label">Propuesta Comercial</div>
+  <h1>La solución que tu clínica <span>necesitaba</span></h1>
+  <p class="hero-sub">
+    Preparada especialmente para <strong><span class="param-cliente">Subride</span></strong> · Elche
+  </p>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    Desplázate para leer
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+  <!-- PASO 1 -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <h2>Por qué debes leer este presupuesto</h2>
+    </div>
+    <div class="highlight">
+      <p>
+        Aunque al final decidáis no trabajar juntos, lo que vas a leer aquí tiene valor por sí solo.
+        Es una hoja de ruta real, basada en lo que me contaste en nuestra reunión, sobre cómo
+        <span class="param-cliente">Subride</span> puede dejar de perder tiempo en WhatsApp
+        y empezar a trabajar sin saturación.
+      </p>
+      <p style="margin-bottom:0;">
+        No es una propuesta genérica. Está construida con los datos de tu clínica,
+        con los problemas que tú me describiste y con una solución diseñada para que
+        vuestro equipo trabaje de forma más tranquila y eficiente desde el primer día.
+      </p>
+    </div>
+    <p>
+      Hay una sola persona encargada de todo el WhatsApp del centro, con una agenda que no para.
+      Cada hora que alguien del equipo dedica a responder WhatsApps es una hora que se resta
+      a las sesiones, a los pacientes presentes y a la calidad de la atención.
+      Esto tiene solución. Y te la voy a explicar con detalle.
+    </p>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <h2>Precio y ahorro de tiempo</h2>
+    </div>
+    <p>Sé que lo primero que todos miramos en una propuesta es el precio, así que vamos directos al grano.</p>
+
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>Precio</th>
+          <th>Detalle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Implementación</td>
+          <td>
+            <span class="price-big">1.000 €</span>
+            <span class="price-note">Pago único al inicio del proyecto</span>
+          </td>
+          <td>
+            Pago íntegro antes de comenzar el desarrollo
+          </td>
+        </tr>
+        <tr>
+          <td>Mantenimiento mensual</td>
+          <td>
+            <span class="price-big">300 €<span style="font-size:1rem;font-weight:400;">/mes</span></span>
+            <span class="price-note">Desde la entrega del agente</span>
+          </td>
+          <td>Soporte, ajustes, actualizaciones y consultoría mensual</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="roi-grid">
+      <div class="roi-card">
+        <div class="roi-num">90h</div>
+        <div class="roi-label">ahorradas cada mes</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-num">1.080h</div>
+        <div class="roi-label">ahorradas al año</div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <p>
+        <strong style="color:var(--gold);">El cálculo es sencillo:</strong>
+        El equipo del centro pierde actualmente unas 3 horas diarias gestionando WhatsApp.
+        Eso son <strong>90 horas al mes</strong> y <strong>1.080 horas al año</strong>
+        dedicadas a responder mensajes que podría gestionar un agente de IA.
+      </p>
+      <p style="margin-bottom:0;">
+        Son horas que el equipo puede recuperar para centrarse en lo que realmente importa:
+        atender a los pacientes que tienen delante.
+      </p>
+    </div>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <h2>¿Qué vamos a resolver?</h2>
+    </div>
+    <div class="highlight">
+      <p>Lo que me contaste en la reunión fue clarísimo. Aquí está, tal como lo describiste:</p>
+    </div>
+    <ul class="arrow-list">
+      <li>El equipo pierde muchas horas al día respondiendo WhatsApps de pacientes, restando tiempo a las sesiones.</li>
+      <li>Las mismas preguntas se repiten constantemente: precios de sesión, tipos de terapia, especialidades del centro, duración de las sesiones, cómo funciona la primera consulta...</li>
+      <li>Gestionar las reservas por WhatsApp es lento y propenso a errores: citas duplicadas, olvidos y confirmaciones que se pierden.</li>
+      <li>Cancelaciones y reagendados también llegan por WhatsApp, lo que implica coordinar manualmente la agenda en tiempo real.</li>
+      <li>Todo el WhatsApp depende de una única persona: si está en sesión, de vacaciones o de baja, los mensajes se acumulan y no hay nadie que los cubra.</li>
+    </ul>
+  </section>
+
+  <!-- PASO 4 -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <h2>Lo que voy a hacer por ti</h2>
+    </div>
+    <p>Voy a construir un sistema completo que se encarga de toda la comunicación por WhatsApp de <span class="param-cliente">Subride</span>, sin que vuestro equipo tenga que intervenir en los casos habituales.</p>
+
+    <div class="solution-card">
+      <h3>Agente de WhatsApp con IA para Subride</h3>
+      <p class="desc">
+        Un asistente inteligente conectado al WhatsApp del centro que atiende a los pacientes
+        de forma automática, 24/7, con el conocimiento completo de vuestros servicios y agenda.
+      </p>
+      <ul class="benefit-list">
+        <li>Responde cualquier duda sobre el centro: especialidades, profesionales, precios por sesión, duración y frecuencia, modalidad online o presencial y cómo funciona la primera consulta.</li>
+        <li>Gestiona reservas de citas directamente en vuestra agenda, sin que nadie del equipo tenga que intervenir.</li>
+        <li>Gestiona cancelaciones de forma autónoma, liberando ese hueco en la agenda automáticamente.</li>
+        <li>Reagenda citas cuando el paciente lo solicita, buscando el hueco disponible más conveniente.</li>
+        <li>Disponible las 24 horas, los 7 días de la semana — incluso cuando el centro está cerrado.</li>
+        <li>Respuestas en el tono y estilo de Subride: profesional, cálido y respetuoso con la sensibilidad de cada caso.</li>
+        <li>El equipo solo interviene en casos que realmente lo requieran — el agente filtra y gestiona el resto.</li>
+        <li><strong>Protocolo de derivación:</strong> el agente detecta mensajes sensibles o de posible urgencia emocional y los deriva de inmediato a una persona del equipo, sin intentar dar orientación clínica.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PASO 5 -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <h2>Plazos de inicio y desarrollo</h2>
+    </div>
+    <div class="highlight">
+      <p>
+        <strong style="color:var(--gold);">Fecha de inicio:</strong>
+        El proyecto arranca en cuanto se confirme el primer pago.
+        La fecha exacta la cerramos juntos en la sesión de onboarding:
+        <strong><span class="param-fecha">fecha a convenir</span></strong>.
+      </p>
+      <p>
+        <strong style="color:var(--gold);">Plazo de entrega:</strong>
+        El agente estará listo y funcionando en un máximo de <strong>2 meses y medio</strong>
+        desde el primer día de trabajo.
+      </p>
+      <p style="margin-bottom:0;">
+        <strong style="color:var(--gold);">Fecha límite para aprobar esta propuesta:</strong>
+        Para respetar los plazos estimados, necesito vuestra confirmación como máximo
+        en la <strong>primera semana de septiembre de 2026</strong>.
+      </p>
+    </div>
+    <p>Durante esos 2 meses y medio tendréis visibilidad total del proceso: reuniones mensuales de seguimiento,
+    acceso a los avances y capacidad de dar feedback en cada fase.</p>
+  </section>
+
+  <!-- PASO 6 -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <h2>Qué está incluido y qué no</h2>
+    </div>
+    <p>Quiero que quede todo claro desde el principio, sin sorpresas.</p>
+    <div class="two-cols">
+      <div class="col-yes">
+        <div class="col-title">✓ Incluido</div>
+        <ul class="check-list">
+          <li>Reunión de arranque para definir el proyecto</li>
+          <li>Reuniones mensuales de seguimiento</li>
+          <li>Soporte directo durante el desarrollo</li>
+          <li>Pruebas completas antes de la entrega</li>
+          <li>Formación para el equipo del centro sobre el uso del agente</li>
+          <li>Consultoría mensual incluida en el mantenimiento</li>
+          <li>Actualizaciones y optimizaciones del agente</li>
+        </ul>
+      </div>
+      <div class="col-no">
+        <div class="col-title">× No incluido</div>
+        <ul class="check-list">
+          <li>Coste de herramientas de terceros (WhatsApp Business API, N8N, Chatwoot, ChatGPT, plataforma de ChatGPT, plataformas de agenda, etc.)</li>
+          <li>Desarrollo de funciones fuera del alcance acordado</li>
+          <li>Integraciones con sistemas no especificados en esta propuesta</li>
+          <li>Tarjeta SIM para el número de WhatsApp — el cliente deberá adquirirla por su cuenta antes del inicio del proyecto</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIDENCIALIDAD -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">★</div>
+      <h2>Confidencialidad y datos de salud</h2>
+    </div>
+    <p>
+      En un centro de psicología los datos son especialmente sensibles, así que el sistema se diseña
+      con eso como punto de partida:
+    </p>
+    <ul class="arrow-list">
+      <li>El agente <strong>nunca da consejo clínico ni diagnóstico</strong>: informa, agenda y deriva.</li>
+      <li>Ante indicios de crisis o urgencia emocional, corta la conversación automática y avisa al equipo.</li>
+      <li>No se solicitan por WhatsApp datos clínicos innecesarios: solo lo mínimo para identificar y agendar.</li>
+      <li>Tratamiento de datos alineado con el RGPD y la LOPDGDD, con las herramientas configuradas para minimizar el almacenamiento de información sensible.</li>
+    </ul>
+  </section>
+
+  <!-- PASO 7 -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">7</div>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">¿Qué pasa si necesitamos añadir nuevas automatizaciones después del lanzamiento?</p>
+      <p class="faq-a">Sin problema. El mantenimiento mensual incluye consultoría para evaluar nuevas funcionalidades. Si el alcance es mayor, lo presupuestamos juntos de forma transparente antes de empezar.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">¿Y si no entendemos algo del sistema o el agente responde algo incorrecto?</p>
+      <p class="faq-a">Para eso estoy yo. El mantenimiento mensual cubre soporte directo: me escribís y lo revisamos.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">¿Podemos pagar el desarrollo al final del proyecto?</p>
+      <p class="faq-a">El pago inicial es lo que reserva el trabajo y activa el proyecto: bloquea mi agenda y cubre el desarrollo desde el primer día. A cambio tenéis visibilidad total del proceso, reuniones de seguimiento y, desde la entrega, el mantenimiento mensual que cubre soporte, ajustes y consultoría.</p>
+    </div>
+  </section>
+
+  <!-- PASO 8 -->
+  <section class="step">
+    <div class="step-header">
+      <div class="step-num">8</div>
+      <h2>Cómo pagamos</h2>
+    </div>
+    <p>Una vez confirmada la aceptación de la propuesta, te envío mis datos bancarios por privado.</p>
+    <div class="highlight">
+      <p>
+        <strong style="color:var(--gold);">Implementación — 1.000 €</strong><br/>
+        Pago único al inicio del proyecto, antes de comenzar el desarrollo. Este pago activa el proyecto.
+      </p>
+      <p style="margin-bottom:0;">
+        <strong style="color:var(--gold);">Mantenimiento — 200 €/mes</strong><br/>
+        Facturado mensualmente desde la entrega del agente. El pago es únicamente
+        por <strong>transferencia bancaria</strong>.
+        Los datos bancarios te los comparto directamente por privado.
+      </p>
+    </div>
+  </section>
+
+  <!-- PASO 9 -->
+  <section class="step" style="border-bottom:none;">
+    <div class="step-header">
+      <div class="step-num">9</div>
+      <h2>Próximos pasos</h2>
+    </div>
+    <p>Esto es lo que propongo que hagamos ahora, <span class="param-cliente">Subride</span>:</p>
+
+    <ol class="steps-list">
+      <li>
+        <div class="step-circle">1</div>
+        <div>
+          <strong>Confirmar por escrito la aceptación de la propuesta.</strong><br/>
+          <span style="color:var(--text-muted);font-size:0.93rem;">Un mensaje, un correo o una respuesta aquí mismo es suficiente.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-circle">2</div>
+        <div>
+          <strong>Realizar el pago de implementación de 1.000 €.</strong><br/>
+          <span style="color:var(--text-muted);font-size:0.93rem;">Te envío los datos bancarios en cuanto confirmemos. Ese pago activa el proyecto.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-circle">3</div>
+        <div>
+          <strong>Agendar la sesión de onboarding.</strong><br/>
+          <span style="color:var(--text-muted);font-size:0.93rem;">Definimos juntos: fechas exactas de inicio, canales de trabajo, herramientas y modo de trabajar.</span>
+        </div>
+      </li>
+    </ol>
+
+    <p>Desde ahí, empezamos a construir.</p>
+    <p>Si surge cualquier duda o quieres ajustar algún punto, estoy a una respuesta de distancia.</p>
+    <p>Gracias por tu confianza.</p>
+
+    <div class="firma-box">
+      <div class="firma-name">Un abrazo, Javier Prieto Algara</div>
+      <div class="firma-meta">Consultor de Automatización e IA · Murcia</div>
+      <div class="firma-compromiso">
+        Me comprometo a trabajar con la misma dedicación y honestidad con la que construí esta propuesta.
+        Tu centro merece una solución que funcione de verdad, y eso es exactamente lo que voy a entregarte.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Propuesta preparada por <strong>Javier Prieto Algara</strong> · Consultor de Automatización e IA</p>
+  <p style="margin-top:0.5rem;">Documento confidencial preparado exclusivamente para <strong><span class="param-cliente">Subride</span></strong> · Elche</p>
+</footer>
+
+<script>
+  // Parámetros URL
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const cliente = params.get('cliente');
+    const fecha = params.get('fecha');
+    if (cliente) {
+      document.querySelectorAll('.param-cliente').forEach(el => el.textContent = cliente);
+      document.title = 'Propuesta – ' + cliente;
+    }
+    if (fecha) {
+      document.querySelectorAll('.param-fecha').forEach(el => el.textContent = fecha);
+    }
+  })();
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
