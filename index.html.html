@@ -25,6 +25,8 @@
     html { scroll-behavior: smooth; }
 
     body {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: 'Lato', sans-serif;
@@ -36,6 +38,7 @@
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -47,17 +50,16 @@
     }
 
     .logo-hero-img {
-      width: auto;
-      max-width: 300px;
+      display: block;
+      width: min(78vw, 260px);
       height: auto;
       object-fit: contain;
       background: #fff;
-      padding: 1rem 1.5rem;
-      border-radius: 16px;
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
       margin-bottom: 2rem;
       box-shadow: 0 8px 40px rgba(0,0,0,0.4);
     }
-    @media (max-width: 480px) { .logo-hero-img { max-width: 220px; } }
 
     .hero-label {
       font-size: 0.72rem;
@@ -397,6 +399,32 @@
       border-top: 1px solid var(--border);
     }
     footer strong { color: var(--text); }
+
+    /* ── AJUSTES MÓVIL ── */
+    @media (max-width: 600px) {
+      body { font-size: 0.97rem; line-height: 1.7; }
+      .container { padding: 0 1.15rem; }
+      .step { padding: 3.5rem 0; }
+      .step-header { gap: 0.9rem; margin-bottom: 1.5rem; }
+      .step-num { width: 40px; height: 40px; min-width: 40px; font-size: 1rem; }
+      .highlight, .solution-card, .firma-box { padding: 1.35rem 1.25rem; }
+      .price-table { display: block; }
+      .price-table thead { display: none; }
+      .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
+      .price-table tr { border-top: 1px solid var(--border); padding: 0.4rem 0; }
+      .price-table tr:first-child { border-top: none; }
+      .price-table td { border-top: none; padding: 0.35rem 1.1rem; }
+      .price-table td:first-child {
+        font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--gold); padding-top: 1rem;
+      }
+      .price-table td:last-child { padding-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem; }
+      .roi-num { font-size: 2.2rem; }
+      .roi-card { padding: 1.35rem 1rem; }
+      .col-yes, .col-no { padding: 1.25rem; }
+      .steps-list li { gap: 1rem; }
+      footer { padding: 2.5rem 1.15rem; }
+    }
   </style>
 </head>
 <body>
